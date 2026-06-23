@@ -14,37 +14,40 @@
       --main:#1f3f82;
       --soft:#eef3ff;
       --danger:#dc2626;
-      --warn:#f59e0b;
-      --safe:#16a34a;
       --shadow:0 10px 30px rgba(23,32,51,.08);
       --radius:18px;
     }
 
-    *{box-sizing:border-box;}
+    *{
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+    }
 
-    body{
+    html,body{
       margin:0;
-      background:linear-gradient(180deg,#f7f9ff 0%,#eef2f7 100%);
+      min-height:100%;
+      background:#f4f6fb;
       color:var(--ink);
       font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
       line-height:1.6;
+      touch-action:manipulation;
+    }
+
+    button,input,textarea,select{
+      font-family:inherit;
     }
 
     .app{
       width:min(960px,100%);
       margin:0 auto;
-      padding:18px 14px 120px;
+      padding:16px 14px 132px;
     }
 
     header{
-      position:sticky;
-      top:0;
-      z-index:5;
-      margin:-18px -14px 18px;
+      margin:-16px -14px 16px;
       padding:18px 14px 14px;
-      background:rgba(247,249,255,.92);
-      backdrop-filter:blur(14px);
-      border-bottom:1px solid rgba(217,223,235,.8);
+      background:#f7f9ff;
+      border-bottom:1px solid rgba(217,223,235,.9);
     }
 
     .title-row{
@@ -127,6 +130,16 @@
       color:var(--ink);
       font-size:16px;
       outline:none;
+      -webkit-appearance:none;
+      appearance:none;
+    }
+
+    select{
+      background-image:linear-gradient(45deg,transparent 50%,#6b7280 50%),linear-gradient(135deg,#6b7280 50%,transparent 50%);
+      background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;
+      background-size:6px 6px,6px 6px;
+      background-repeat:no-repeat;
+      padding-right:34px;
     }
 
     textarea{
@@ -145,16 +158,24 @@
       gap:10px;
     }
 
+    .btn,
+    .mini-btn{
+      cursor:pointer;
+      user-select:none;
+      -webkit-user-select:none;
+      position:relative;
+      z-index:2;
+    }
+
     .btn{
       border:none;
       border-radius:13px;
-      padding:11px 13px;
+      padding:12px 13px;
       font-size:14px;
       font-weight:800;
-      cursor:pointer;
       background:var(--main);
       color:#fff;
-      min-height:44px;
+      min-height:46px;
     }
 
     .btn.secondary{
@@ -169,21 +190,22 @@
       border:1px solid var(--line);
     }
 
-    .btn.danger{
-      background:#fff1f2;
-      color:#be123c;
-      border:1px solid #fecdd3;
-    }
-
     .mini-btn{
       border:1px solid var(--line);
       background:#fff;
       color:#374151;
-      border-radius:10px;
-      padding:7px 9px;
-      font-size:12px;
-      font-weight:700;
-      cursor:pointer;
+      border-radius:12px;
+      padding:9px 12px;
+      font-size:13px;
+      font-weight:800;
+      min-height:40px;
+      white-space:nowrap;
+    }
+
+    .mini-btn.danger{
+      background:#fff1f2;
+      color:#be123c;
+      border:1px solid #fecdd3;
     }
 
     .list{
@@ -217,10 +239,10 @@
       align-items:center;
       justify-content:center;
       border-radius:999px;
-      padding:5px 10px;
+      padding:6px 10px;
       font-size:12px;
       font-weight:800;
-      white-space:nowrap;
+      width:max-content;
     }
 
     .danger-low{background:#ecfdf5;color:#15803d;}
@@ -237,9 +259,8 @@
       left:0;
       right:0;
       bottom:0;
-      z-index:10;
-      background:rgba(255,255,255,.94);
-      backdrop-filter:blur(16px);
+      z-index:50;
+      background:rgba(255,255,255,.97);
       border-top:1px solid var(--line);
       padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     }
@@ -267,6 +288,14 @@
       display:none;
     }
 
+    .tap-test{
+      display:none;
+      margin-top:8px;
+      color:#15803d;
+      font-size:12px;
+      font-weight:700;
+    }
+
     @media(max-width:560px){
       .row{
         grid-template-columns:1fr;
@@ -279,6 +308,9 @@
       }
       .floating-inner .btn:first-child{
         grid-column:1 / -1;
+      }
+      .section-title{
+        align-items:flex-start;
       }
     }
 
@@ -305,6 +337,7 @@
         font-size:13px;
         background:transparent;
         resize:none;
+        box-shadow:none;
       }
       textarea{
         min-height:auto;
@@ -327,7 +360,7 @@
       <div class="title-row">
         <div>
           <h1>定例MTG叩き台</h1>
-          <p class="sub">スマホで入力 → PDF保存 → LINE共有まで使えるMTG記録フォーム</p>
+          <p class="sub">スマホ入力 → PDF保存 → LINE共有まで使えるMTG記録フォーム</p>
         </div>
         <div class="badge">MTG</div>
       </div>
@@ -338,24 +371,14 @@
     <main class="grid">
       <section class="card">
         <h2>基本情報</h2>
-        <div class="row">
-          <div>
-            <label>MTG日</label>
-            <input id="meetingDate" type="date">
-          </div>
-          <div>
-            <label>記入者</label>
-            <input id="writer" type="text" placeholder="例：山尾">
-          </div>
-        </div>
-        <label>MTGタイトル</label>
-        <input id="meetingTitle" type="text" placeholder="例：6月第4週 定例MTG">
+        <label for="meetingDate">MTG日</label>
+        <input id="meetingDate" type="date">
       </section>
 
       <section class="card">
         <div class="section-title">
           <h2>先週のFB</h2>
-          <button class="mini-btn no-print" onclick="addItem('feedbackList','FB')">＋追加</button>
+          <button type="button" class="mini-btn no-print" id="addFeedbackBtn">＋追加</button>
         </div>
         <p class="hint">良かった点・改善点・気づきを箇条書きで入力</p>
         <div id="feedbackList" class="list"></div>
@@ -364,7 +387,7 @@
       <section class="card">
         <div class="section-title">
           <h2>課題に対しての進捗</h2>
-          <button class="mini-btn no-print" onclick="addProgress()">＋追加</button>
+          <button type="button" class="mini-btn no-print" id="addProgressBtn">＋追加</button>
         </div>
         <p class="hint">前回課題に対して、どこまで進んだかを記録</p>
         <div id="progressList" class="list"></div>
@@ -373,7 +396,7 @@
       <section class="card">
         <div class="section-title">
           <h2>新規課題</h2>
-          <button class="mini-btn no-print" onclick="addNewIssue()">＋追加</button>
+          <button type="button" class="mini-btn no-print" id="addIssueBtn">＋追加</button>
         </div>
         <p class="hint">今回新しく出た課題・次回までの宿題</p>
         <div id="issueList" class="list"></div>
@@ -382,7 +405,7 @@
       <section class="card">
         <div class="section-title">
           <h2>各メンバーの状態</h2>
-          <button class="mini-btn no-print" onclick="addMember()">＋追加</button>
+          <button type="button" class="mini-btn no-print" id="addMemberBtn">＋追加</button>
         </div>
         <p class="hint">名前・危険度・状態内容を入力。危険度は自動で色分け。</p>
         <div id="memberList" class="list"></div>
@@ -391,7 +414,7 @@
       <section class="card">
         <h2>共有用テキスト</h2>
         <p class="hint">LINEで文章として送る場合はここをコピー。入力内容から自動生成できます。</p>
-        <button class="btn secondary no-print" onclick="generatePreview()">共有文を作成</button>
+        <button type="button" class="btn secondary no-print" id="generatePreviewBtn">共有文を作成</button>
         <div id="preview" class="preview" style="margin-top:12px;">ここに共有用テキストが表示されます。</div>
       </section>
     </main>
@@ -399,303 +422,402 @@
 
   <div class="floating no-print">
     <div class="floating-inner">
-      <button class="btn" onclick="saveData()">保存</button>
-      <button class="btn secondary" onclick="printPdf()">PDF化</button>
-      <button class="btn ghost" onclick="shareLine()">LINE共有</button>
+      <button type="button" class="btn" id="saveBtn">保存</button>
+      <button type="button" class="btn secondary" id="pdfBtn">PDF化</button>
+      <button type="button" class="btn ghost" id="lineBtn">LINE共有</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "regular_mtg_draft_v1";
+    (function(){
+      "use strict";
 
-    function today(){
-      const d = new Date();
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth()+1).padStart(2,"0");
-      const dd = String(d.getDate()).padStart(2,"0");
-      return `${yyyy}-${mm}-${dd}`;
-    }
+      const STORAGE_KEY = "regular_mtg_draft_v2";
 
-    function textarea(value="", placeholder="入力してください"){
-      return `<textarea placeholder="${placeholder}">${value}</textarea>`;
-    }
-
-    function removeItem(btn){
-      btn.closest(".item").remove();
-      saveData(false);
-    }
-
-    function addItem(targetId, label, value=""){
-      const target = document.getElementById(targetId);
-      const div = document.createElement("div");
-      div.className = "item";
-      div.innerHTML = `
-        <div class="item-head">
-          <div class="item-title">・${label}</div>
-          <button class="mini-btn danger no-print" onclick="removeItem(this)">削除</button>
-        </div>
-        ${textarea(value, "例：〇〇の声かけは良かった／〇〇は改善が必要")}
-      `;
-      target.appendChild(div);
-    }
-
-    function addProgress(data={}){
-      const target = document.getElementById("progressList");
-      const div = document.createElement("div");
-      div.className = "item";
-      div.innerHTML = `
-        <div class="item-head">
-          <div class="item-title">進捗項目</div>
-          <button class="mini-btn danger no-print" onclick="removeItem(this)">削除</button>
-        </div>
-        <label>課題</label>
-        <input type="text" placeholder="例：新人研修の定着" value="${data.task || ""}">
-        <label>進捗</label>
-        <select>
-          <option ${data.status==="未着手"?"selected":""}>未着手</option>
-          <option ${data.status==="進行中"?"selected":""}>進行中</option>
-          <option ${data.status==="完了"?"selected":""}>完了</option>
-          <option ${data.status==="保留"?"selected":""}>保留</option>
-        </select>
-        <label>内容</label>
-        ${textarea(data.detail || "", "例：〇〇までは完了。次は〇〇を確認。")}
-      `;
-      target.appendChild(div);
-    }
-
-    function addNewIssue(data={}){
-      const target = document.getElementById("issueList");
-      const div = document.createElement("div");
-      div.className = "item";
-      div.innerHTML = `
-        <div class="item-head">
-          <div class="item-title">新規課題</div>
-          <button class="mini-btn danger no-print" onclick="removeItem(this)">削除</button>
-        </div>
-        <label>課題名</label>
-        <input type="text" placeholder="例：7月稼働者の不足" value="${data.title || ""}">
-        <div class="row">
-          <div>
-            <label>担当</label>
-            <input type="text" placeholder="例：山尾" value="${data.owner || ""}">
-          </div>
-          <div>
-            <label>期限</label>
-            <input type="date" value="${data.deadline || ""}">
-          </div>
-        </div>
-        <label>内容</label>
-        ${textarea(data.detail || "", "例：原因・次回までにやること")}
-      `;
-      target.appendChild(div);
-    }
-
-    function addMember(data={}){
-      const target = document.getElementById("memberList");
-      const div = document.createElement("div");
-      div.className = "item";
-      div.innerHTML = `
-        <div class="item-head">
-          <div class="item-title">メンバー状態</div>
-          <button class="mini-btn danger no-print" onclick="removeItem(this)">削除</button>
-        </div>
-        <div class="member-grid">
-          <div>
-            <label>名前</label>
-            <input type="text" placeholder="例：佐藤" value="${data.name || ""}">
-          </div>
-          <div>
-            <label>危険度</label>
-            <select onchange="updateDangerChip(this)">
-              <option value="低" ${data.level==="低"?"selected":""}>低</option>
-              <option value="中" ${data.level==="中"?"selected":""}>中</option>
-              <option value="高" ${data.level==="高"?"selected":""}>高</option>
-            </select>
-          </div>
-          <div class="danger-chip danger-low">危険度：低</div>
-          <div>
-            <label>内容</label>
-            ${textarea(data.detail || "", "例：モチベーション低下／連絡遅れ／稼働安定など")}
-          </div>
-        </div>
-      `;
-      target.appendChild(div);
-      const select = div.querySelector("select");
-      updateDangerChip(select);
-    }
-
-    function updateDangerChip(select){
-      const item = select.closest(".item");
-      const chip = item.querySelector(".danger-chip");
-      const value = select.value;
-      chip.className = "danger-chip";
-      if(value === "高") chip.classList.add("danger-high");
-      else if(value === "中") chip.classList.add("danger-mid");
-      else chip.classList.add("danger-low");
-      chip.textContent = "危険度：" + value;
-      saveData(false);
-    }
-
-    function collectTextareas(containerId){
-      return [...document.querySelectorAll(`#${containerId} textarea`)]
-        .map(t => t.value.trim())
-        .filter(Boolean);
-    }
-
-    function collectProgress(){
-      return [...document.querySelectorAll("#progressList .item")].map(item => {
-        const inputs = item.querySelectorAll("input");
-        const select = item.querySelector("select");
-        const textarea = item.querySelector("textarea");
-        return {
-          task: inputs[0]?.value.trim() || "",
-          status: select?.value || "",
-          detail: textarea?.value.trim() || ""
-        };
-      }).filter(x => x.task || x.detail);
-    }
-
-    function collectIssues(){
-      return [...document.querySelectorAll("#issueList .item")].map(item => {
-        const inputs = item.querySelectorAll("input");
-        const textarea = item.querySelector("textarea");
-        return {
-          title: inputs[0]?.value.trim() || "",
-          owner: inputs[1]?.value.trim() || "",
-          deadline: inputs[2]?.value || "",
-          detail: textarea?.value.trim() || ""
-        };
-      }).filter(x => x.title || x.detail);
-    }
-
-    function collectMembers(){
-      return [...document.querySelectorAll("#memberList .item")].map(item => {
-        const inputs = item.querySelectorAll("input");
-        const select = item.querySelector("select");
-        const textarea = item.querySelector("textarea");
-        return {
-          name: inputs[0]?.value.trim() || "",
-          level: select?.value || "",
-          detail: textarea?.value.trim() || ""
-        };
-      }).filter(x => x.name || x.detail);
-    }
-
-    function getData(){
-      return {
-        meetingDate: document.getElementById("meetingDate").value,
-        writer: document.getElementById("writer").value.trim(),
-        meetingTitle: document.getElementById("meetingTitle").value.trim(),
-        feedback: collectTextareas("feedbackList"),
-        progress: collectProgress(),
-        issues: collectIssues(),
-        members: collectMembers()
-      };
-    }
-
-    function saveData(showAlert=true){
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(getData()));
-      if(showAlert) alert("保存しました。スマホ内に一時保存されています。");
-    }
-
-    function loadData(){
-      const raw = localStorage.getItem(STORAGE_KEY);
-      document.getElementById("meetingDate").value = today();
-
-      if(!raw){
-        addItem("feedbackList","FB");
-        addProgress();
-        addNewIssue();
-        addMember();
-        return;
+      function $(id){
+        return document.getElementById(id);
       }
 
-      const data = JSON.parse(raw);
-      document.getElementById("meetingDate").value = data.meetingDate || today();
-      document.getElementById("writer").value = data.writer || "";
-      document.getElementById("meetingTitle").value = data.meetingTitle || "";
+      function escapeHtml(str){
+        return String(str || "")
+          .replaceAll("&","&amp;")
+          .replaceAll("<","&lt;")
+          .replaceAll(">","&gt;")
+          .replaceAll('"',"&quot;")
+          .replaceAll("'","&#039;");
+      }
 
-      (data.feedback?.length ? data.feedback : [""]).forEach(v => addItem("feedbackList","FB",v));
-      (data.progress?.length ? data.progress : [{}]).forEach(addProgress);
-      (data.issues?.length ? data.issues : [{}]).forEach(addNewIssue);
-      (data.members?.length ? data.members : [{}]).forEach(addMember);
-    }
+      function today(){
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth()+1).padStart(2,"0");
+        const dd = String(d.getDate()).padStart(2,"0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
 
-    function generatePreview(){
-      const d = getData();
-      const lines = [];
+      function makeTextarea(value, placeholder){
+        const t = document.createElement("textarea");
+        t.placeholder = placeholder || "";
+        t.value = value || "";
+        return t;
+      }
 
-      lines.push("【定例MTG叩き台】");
-      if(d.meetingTitle) lines.push("■タイトル：" + d.meetingTitle);
-      if(d.meetingDate) lines.push("■日付：" + d.meetingDate);
-      if(d.writer) lines.push("■記入者：" + d.writer);
-      lines.push("");
+      function makeLabel(text){
+        const l = document.createElement("label");
+        l.textContent = text;
+        return l;
+      }
 
-      lines.push("■先週のFB");
-      if(d.feedback.length) d.feedback.forEach(x => lines.push("・" + x));
-      else lines.push("・");
-      lines.push("");
-
-      lines.push("■課題に対しての進捗");
-      if(d.progress.length){
-        d.progress.forEach(x => {
-          lines.push("・" + (x.task || "課題未入力") + "：" + (x.status || "進捗未入力"));
-          if(x.detail) lines.push("　" + x.detail);
+      function makeRemoveButton(){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mini-btn danger no-print remove-btn";
+        b.textContent = "削除";
+        b.addEventListener("click", function(){
+          const item = b.closest(".item");
+          if(item) item.remove();
+          saveData(false);
         });
-      } else lines.push("・");
-      lines.push("");
+        return b;
+      }
 
-      lines.push("■新規課題");
-      if(d.issues.length){
-        d.issues.forEach(x => {
-          let head = "・" + (x.title || "課題未入力");
-          if(x.owner) head += " / 担当：" + x.owner;
-          if(x.deadline) head += " / 期限：" + x.deadline;
-          lines.push(head);
-          if(x.detail) lines.push("　" + x.detail);
+      function makeItemHead(title){
+        const head = document.createElement("div");
+        head.className = "item-head";
+
+        const itemTitle = document.createElement("div");
+        itemTitle.className = "item-title";
+        itemTitle.textContent = title;
+
+        head.appendChild(itemTitle);
+        head.appendChild(makeRemoveButton());
+        return head;
+      }
+
+      function addFeedback(value){
+        const div = document.createElement("div");
+        div.className = "item";
+        div.appendChild(makeItemHead("・FB"));
+        div.appendChild(makeTextarea(value, ""));
+        $("feedbackList").appendChild(div);
+        saveData(false);
+      }
+
+      function addProgress(data){
+        data = data || {};
+        const div = document.createElement("div");
+        div.className = "item";
+        div.appendChild(makeItemHead("進捗項目"));
+
+        div.appendChild(makeLabel("課題"));
+        const task = document.createElement("input");
+        task.type = "text";
+        task.placeholder = "";
+        task.value = data.task || "";
+        div.appendChild(task);
+
+        div.appendChild(makeLabel("進捗"));
+        const status = document.createElement("select");
+        ["未着手","進行中","完了","保留"].forEach(v => {
+          const op = document.createElement("option");
+          op.value = v;
+          op.textContent = v;
+          if(data.status === v) op.selected = true;
+          status.appendChild(op);
         });
-      } else lines.push("・");
-      lines.push("");
+        div.appendChild(status);
 
-      lines.push("■各メンバーの状態");
-      if(d.members.length){
-        d.members.forEach(x => {
-          lines.push("・" + (x.name || "名前未入力") + " / 危険度：" + (x.level || "-"));
-          if(x.detail) lines.push("　" + x.detail);
+        div.appendChild(makeLabel("内容"));
+        div.appendChild(makeTextarea(data.detail || "", ""));
+
+        $("progressList").appendChild(div);
+        saveData(false);
+      }
+
+      function addIssue(data){
+        data = data || {};
+        const div = document.createElement("div");
+        div.className = "item";
+        div.appendChild(makeItemHead("新規課題"));
+
+        div.appendChild(makeLabel("課題名"));
+        const title = document.createElement("input");
+        title.type = "text";
+        title.placeholder = "";
+        title.value = data.title || "";
+        div.appendChild(title);
+
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const ownerWrap = document.createElement("div");
+        ownerWrap.appendChild(makeLabel("担当"));
+        const owner = document.createElement("input");
+        owner.type = "text";
+        owner.placeholder = "";
+        owner.value = data.owner || "";
+        ownerWrap.appendChild(owner);
+
+        const deadlineWrap = document.createElement("div");
+        deadlineWrap.appendChild(makeLabel("期限"));
+        const deadline = document.createElement("input");
+        deadline.type = "date";
+        deadline.value = data.deadline || "";
+        deadlineWrap.appendChild(deadline);
+
+        row.appendChild(ownerWrap);
+        row.appendChild(deadlineWrap);
+        div.appendChild(row);
+
+        div.appendChild(makeLabel("内容"));
+        div.appendChild(makeTextarea(data.detail || "", ""));
+
+        $("issueList").appendChild(div);
+        saveData(false);
+      }
+
+      function updateDangerChip(select){
+        const item = select.closest(".item");
+        const chip = item.querySelector(".danger-chip");
+        const value = select.value;
+
+        chip.className = "danger-chip";
+        if(value === "高") chip.classList.add("danger-high");
+        else if(value === "中") chip.classList.add("danger-mid");
+        else chip.classList.add("danger-low");
+
+        chip.textContent = "危険度：" + value;
+      }
+
+      function addMember(data){
+        data = data || {};
+        const div = document.createElement("div");
+        div.className = "item";
+        div.appendChild(makeItemHead("メンバー状態"));
+
+        const grid = document.createElement("div");
+        grid.className = "member-grid";
+
+        const nameWrap = document.createElement("div");
+        nameWrap.appendChild(makeLabel("名前"));
+        const name = document.createElement("input");
+        name.type = "text";
+        name.placeholder = "";
+        name.value = data.name || "";
+        nameWrap.appendChild(name);
+        grid.appendChild(nameWrap);
+
+        const levelWrap = document.createElement("div");
+        levelWrap.appendChild(makeLabel("危険度"));
+        const level = document.createElement("select");
+        ["低","中","高"].forEach(v => {
+          const op = document.createElement("option");
+          op.value = v;
+          op.textContent = v;
+          if(data.level === v) op.selected = true;
+          level.appendChild(op);
         });
-      } else lines.push("・");
+        level.addEventListener("change", function(){
+          updateDangerChip(level);
+          saveData(false);
+        });
+        levelWrap.appendChild(level);
+        grid.appendChild(levelWrap);
 
-      const text = lines.join("\n");
-      document.getElementById("preview").textContent = text;
-      return text;
-    }
+        const chip = document.createElement("div");
+        chip.className = "danger-chip";
+        grid.appendChild(chip);
 
-    function printPdf(){
-      saveData(false);
-      generatePreview();
-      window.print();
-    }
+        const detailWrap = document.createElement("div");
+        detailWrap.appendChild(makeLabel("内容"));
+        detailWrap.appendChild(makeTextarea(data.detail || "", ""));
+        grid.appendChild(detailWrap);
 
-    async function shareLine(){
-      saveData(false);
-      const text = generatePreview();
+        div.appendChild(grid);
+        $("memberList").appendChild(div);
+        updateDangerChip(level);
+        saveData(false);
+      }
 
-      if(navigator.share){
+      function collectTextareas(containerId){
+        return Array.from(document.querySelectorAll("#" + containerId + " textarea"))
+          .map(t => t.value.trim())
+          .filter(Boolean);
+      }
+
+      function collectProgress(){
+        return Array.from(document.querySelectorAll("#progressList .item")).map(item => {
+          const inputs = item.querySelectorAll("input");
+          const select = item.querySelector("select");
+          const textarea = item.querySelector("textarea");
+          return {
+            task: inputs[0] ? inputs[0].value.trim() : "",
+            status: select ? select.value : "",
+            detail: textarea ? textarea.value.trim() : ""
+          };
+        }).filter(x => x.task || x.detail);
+      }
+
+      function collectIssues(){
+        return Array.from(document.querySelectorAll("#issueList .item")).map(item => {
+          const inputs = item.querySelectorAll("input");
+          const textarea = item.querySelector("textarea");
+          return {
+            title: inputs[0] ? inputs[0].value.trim() : "",
+            owner: inputs[1] ? inputs[1].value.trim() : "",
+            deadline: inputs[2] ? inputs[2].value : "",
+            detail: textarea ? textarea.value.trim() : ""
+          };
+        }).filter(x => x.title || x.detail);
+      }
+
+      function collectMembers(){
+        return Array.from(document.querySelectorAll("#memberList .item")).map(item => {
+          const inputs = item.querySelectorAll("input");
+          const select = item.querySelector("select");
+          const textarea = item.querySelector("textarea");
+          return {
+            name: inputs[0] ? inputs[0].value.trim() : "",
+            level: select ? select.value : "",
+            detail: textarea ? textarea.value.trim() : ""
+          };
+        }).filter(x => x.name || x.detail);
+      }
+
+      function getData(){
+        return {
+          meetingDate: $("meetingDate").value,
+
+          feedback: collectTextareas("feedbackList"),
+          progress: collectProgress(),
+          issues: collectIssues(),
+          members: collectMembers()
+        };
+      }
+
+      function saveData(showAlert){
         try{
-          await navigator.share({
-            title:"定例MTG叩き台",
-            text:text
-          });
-          return;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getData()));
         }catch(e){}
+        if(showAlert) alert("保存しました。スマホ内に一時保存されています。");
       }
 
-      const url = "https://line.me/R/msg/text/?" + encodeURIComponent(text);
-      window.open(url, "_blank");
-    }
+      function generatePreview(){
+        const d = getData();
+        const lines = [];
 
-    document.addEventListener("input", () => saveData(false));
-    window.addEventListener("load", loadData);
+        lines.push("【定例MTG叩き台】");
+        if(d.meetingDate) lines.push("■日付：" + d.meetingDate);
+        lines.push("");
+
+        lines.push("■先週のFB");
+        if(d.feedback.length) d.feedback.forEach(x => lines.push("・" + x));
+        else lines.push("・");
+        lines.push("");
+
+        lines.push("■課題に対しての進捗");
+        if(d.progress.length){
+          d.progress.forEach(x => {
+            lines.push("・" + (x.task || "課題未入力") + "：" + (x.status || "進捗未入力"));
+            if(x.detail) lines.push("　" + x.detail);
+          });
+        } else lines.push("・");
+        lines.push("");
+
+        lines.push("■新規課題");
+        if(d.issues.length){
+          d.issues.forEach(x => {
+            let head = "・" + (x.title || "課題未入力");
+            if(x.owner) head += " / 担当：" + x.owner;
+            if(x.deadline) head += " / 期限：" + x.deadline;
+            lines.push(head);
+            if(x.detail) lines.push("　" + x.detail);
+          });
+        } else lines.push("・");
+        lines.push("");
+
+        lines.push("■各メンバーの状態");
+        if(d.members.length){
+          d.members.forEach(x => {
+            lines.push("・" + (x.name || "名前未入力") + " / 危険度：" + (x.level || "-"));
+            if(x.detail) lines.push("　" + x.detail);
+          });
+        } else lines.push("・");
+
+        const text = lines.join("\n");
+        $("preview").textContent = text;
+        return text;
+      }
+
+      function printPdf(){
+        saveData(false);
+        generatePreview();
+        setTimeout(function(){
+          window.print();
+        }, 100);
+      }
+
+      async function shareLine(){
+        saveData(false);
+        const text = generatePreview();
+
+        if(navigator.share){
+          try{
+            await navigator.share({
+              title:"定例MTG叩き台",
+              text:text
+            });
+            return;
+          }catch(e){}
+        }
+
+        const url = "https://line.me/R/msg/text/?" + encodeURIComponent(text);
+        window.location.href = url;
+      }
+
+      function loadData(){
+        $("meetingDate").value = today();
+
+        let data = null;
+        try{
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if(raw) data = JSON.parse(raw);
+        }catch(e){}
+
+        if(data){
+          $("meetingDate").value = data.meetingDate || today();
+          (data.feedback && data.feedback.length ? data.feedback : [""]).forEach(addFeedback);
+          (data.progress && data.progress.length ? data.progress : [{}]).forEach(addProgress);
+          (data.issues && data.issues.length ? data.issues : [{}]).forEach(addIssue);
+          (data.members && data.members.length ? data.members : [{}]).forEach(addMember);
+        }else{
+          addFeedback("");
+          addProgress({});
+          addIssue({});
+          addMember({});
+        }
+      }
+
+      function bind(){
+        $("addFeedbackBtn").addEventListener("click", function(){ addFeedback(""); });
+        $("addProgressBtn").addEventListener("click", function(){ addProgress({}); });
+        $("addIssueBtn").addEventListener("click", function(){ addIssue({}); });
+        $("addMemberBtn").addEventListener("click", function(){ addMember({}); });
+
+        $("saveBtn").addEventListener("click", function(){ saveData(true); });
+        $("pdfBtn").addEventListener("click", printPdf);
+        $("lineBtn").addEventListener("click", shareLine);
+        $("generatePreviewBtn").addEventListener("click", generatePreview);
+
+        document.addEventListener("input", function(){ saveData(false); });
+        document.addEventListener("change", function(){ saveData(false); });
+      }
+
+      document.addEventListener("DOMContentLoaded", function(){
+        bind();
+        loadData();
+      });
+    })();
   </script>
 </body>
 </html>
